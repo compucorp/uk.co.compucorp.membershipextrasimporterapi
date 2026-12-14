@@ -73,7 +73,7 @@ jobs:
           git clone --depth 1 https://github.com/compucorp/io.compuco.automateddirectdebit.git
           git clone --depth 1 https://x-access-token:${GH_TOKEN}@github.com/compucorp/io.compuco.gocardless.git
           composer install --no-dev --no-interaction --working-dir=io.compuco.gocardless
-          git clone --depth 1 -b 1.10-patches https://github.com/compucorp/nz.co.fuzion.csvimport.git
+          git clone --depth 1 -b 1.17 https://github.com/eileenmcnaughton/nz.co.fuzion.csvimport.git
           cv en uk.co.compucorp.membershipextras uk.co.compucorp.manualdirectdebit io.compuco.automateddirectdebit io.compuco.financeextras io.compuco.gocardless nz.co.fuzion.csvimport uk.co.compucorp.membershipextrasimporterapi
 
       - name: Setup Test DB
