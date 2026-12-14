@@ -1,3 +1,5 @@
+[![Tests](https://github.com/compucorp/uk.co.compucorp.membershipextrasimporterapi/actions/workflows/tests.yml/badge.svg)](https://github.com/compucorp/uk.co.compucorp.membershipextrasimporterapi/actions/workflows/tests.yml)
+
 # Membershipextras Importer API
 
 This extension provides API endpoints for importing data via the [CSV Importer](https://github.com/eileenmcnaughton/nz.co.fuzion.csvimport) extension, using the data model from the [Membershipextras](https://github.com/compucorp/uk.co.compucorp.membershipextras) suite.
@@ -19,7 +21,10 @@ Imports recurring donations with GoCardless integration. For each CSV row, the i
 4. Creates a first pending contribution with line items
 5. Creates a GoCardless subscription
 
-# Dependencies
+## Requirements
+CiviCRM 5.51 or later. The automated tests run on CiviCRM 6.4.1 with PHP 8.3 and PHPUnit 9.
+
+## Dependencies
 To be able to use this extension you will need :
 
 - [Membershipextras extension](https://github.com/compucorp/uk.co.compucorp.membershipextras) : Which provides support for payment plan memberships.
@@ -64,3 +69,12 @@ B- PHP `upload_max_filesize` and `post_max_size`.
 C- CiviCRM `Maximum File Size` which is available at `/civicrm/admin/setting/misc?reset=1` and should match PHP `upload_max_filesize`.
 
 also consider splitting large files into smaller ones and import them one by one.
+
+## Running the tests
+The PHPUnit tests are headless tests that run against an installed CiviCRM site with `cv` available and a separate test database set in `civicrm.settings.php` (`$GLOBALS['_CV']['TEST_DB_DSN']`). Membershipextras, Manual Direct Debit, Automated Direct Debit, Finance Extras, GoCardless and CSV Importer must be in the extensions directory. From the extension directory:
+
+```bash
+phpunit9
+```
+
+The GitHub Actions workflow in `.github/workflows/tests.yml` builds such a site (CiviCRM 6.4.1 on the `compucorp/php-fpm.civicrm:8.3` image, MySQL 8.0) and runs the suite on every pull request.
