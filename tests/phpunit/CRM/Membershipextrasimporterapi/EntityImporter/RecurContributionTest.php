@@ -466,7 +466,10 @@ class CRM_Membershipextrasimporterapi_EntityImporter_RecurContributionTest exten
   public function testImportWithNonManualPaymentProcessorThrowException() {
     civicrm_api3('PaymentProcessor', 'create', [
       'payment_processor_type_id' => 'Dummy',
-      'financial_account_id' => 'Payment Processor Account',
+      'financial_account_id' => \Civi\Api4\FinancialAccount::get(FALSE)
+        ->addWhere('name', '=', 'Payment Processor Account')
+        ->execute()
+        ->single()['id'],
       'name' => 'Test Processor',
       'is_active' => 1,
       'is_test' => 0,
