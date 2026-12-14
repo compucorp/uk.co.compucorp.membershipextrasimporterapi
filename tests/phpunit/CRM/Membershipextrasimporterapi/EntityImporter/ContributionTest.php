@@ -162,6 +162,13 @@ class CRM_Membershipextrasimporterapi_EntityImporter_ContributionTest extends Ba
   }
 
   public function testImportInProgressContributionWillSetIsPayLaterFlagToTrue() {
+    // Sites installed before CiviCRM 5.55 have this contribution status, but
+    // new installs no longer seed it.
+    CRM_Core_BAO_OptionValue::ensureOptionValueExists([
+      'option_group_id' => 'contribution_status',
+      'name' => 'In Progress',
+      'label' => 'In Progress',
+    ]);
     $this->sampleRowData['contribution_external_id'] = 'test11';
     $this->sampleRowData['contribution_status'] = 'In Progress';
 
